@@ -1,0 +1,14 @@
+{
+  "name": "year-jar",
+  "private": true,
+  "type": "module",
+  "description": "One moment a day, in a jar you share with friends. Opens on New Year's Eve.",
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node test/check.js && node test/db.mjs",
+    "backend": "node test/fake-supabase.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}

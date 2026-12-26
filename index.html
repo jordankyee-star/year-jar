@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Year Jar</title>
+<meta name="description" content="One moment a day, dropped into a jar you share with your friends. On New Year's Eve, you open it together.">
+<meta property="og:title" content="Year Jar">
+<meta property="og:description" content="One moment a day, dropped into a jar you share with your friends. On New Year's Eve, you open it together.">
+<meta property="og:image" content="https://jordankyee-star.github.io/year-jar/icons/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd43b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#23242b" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<script>
+  // iPhones open a Home Screen app at its manifest's address and drop everything else.
+  // Without one they keep this page's own address, which can carry a one-time sign-in pass.
+  if (!(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))) {
+    document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.webmanifest">');
+  }
+</script>
+<link rel="icon" href="icons/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Year Jar">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .boot { min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 14px; background: #ffd43b; color: #15161a; font: 600 30px 'Fredoka', ui-rounded, system-ui, sans-serif; }
+  .boot svg { width: 84px; height: 104px; }
+  @media (prefers-color-scheme: dark) { .boot { background: #23242b; color: #f2f1ec; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="boot" aria-label="Year Jar is loading">
+    <svg viewBox="0 0 84 104" aria-hidden="true"><rect x="18" y="4" width="48" height="16" rx="4" fill="#c9cdd4" stroke="currentColor" stroke-width="3"/><path d="M24 22c0 6-14 8-14 18v48a10 10 0 0 0 10 10h44a10 10 0 0 0 10-10V40c0-10-14-12-14-18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><rect x="24" y="74" width="14" height="8" rx="2" fill="#ff5a47" transform="rotate(-14 31 78)"/><rect x="40" y="76" width="14" height="8" rx="2" fill="#3d8bff" transform="rotate(10 47 80)"/><rect x="32" y="64" width="14" height="8" rx="2" fill="#3cc46b" transform="rotate(4 39 68)"/></svg>
+    <span>Year Jar</span>
+  </div>
+</div>
+<div id="sheets"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input type="file" id="filepick" accept="image/*" hidden>
+<script src="vendor/supabase-2.120.0.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
