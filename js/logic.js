@@ -347,6 +347,16 @@ export function buildRecap(period, { moments, members, bucket = [], votes = [], 
 }
 
 // ---------------------------------------------------------------- misc
+// Where this phone keeps its Share button. iOS 26 tucked it behind a three-dot button and
+// iOS 27 behind a three-line one. From iOS 26 on, the "iPhone OS" number a browser reports
+// stays at 18, so this goes by Safari's own Version number.
+export function shareSpot(ua, shortSide = 0) {
+  const safari = Number((ua.match(/Version\/(\d+)/) || [])[1]) || 0;
+  if (!safari || /CriOS|FxiOS|EdgiOS|OPT\/|OPiOS|DuckDuckGo|Ddg\/|GSA\//.test(ua)) return 'other';
+  if (/iPad/.test(ua) || (/Macintosh/.test(ua) && shortSide >= 700)) return 'ipad';
+  return safari >= 27 ? 'lines' : safari === 26 ? 'dots' : 'bar';
+}
+
 export function initials(name) {
   return String(name || '?').trim().slice(0, 1).toUpperCase() || '?';
 }

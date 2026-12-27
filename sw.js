@@ -1,6 +1,6 @@
 // Year Jar offline support: fresh files when online, the saved copy when not.
 // Bump CACHE whenever a file changes so installed copies pick it up.
-const CACHE = 'yj-v1';
+const CACHE = 'yj-v2';
 const SHELL = [
   './', './index.html', './css/app.css', './manifest.webmanifest', './vendor/supabase-2.120.0.js',
   './js/app.js', './js/api.js', './js/config.js', './js/demo.js', './js/jar.js', './js/logic.js',

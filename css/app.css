@@ -460,7 +460,18 @@ img.in, .c-ph img[src] { opacity: 1; }
 .steps { counter-reset: s; display: grid; gap: 12px; }
 .steps li { counter-increment: s; display: flex; gap: 12px; align-items: center; }
 .steps li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; background: var(--sun); color: var(--on-sun); display: grid; place-items: center; font: 600 15px var(--display); flex: none; }
-.steps .ic { width: 18px; height: 18px; vertical-align: -3px; }
+.steps .ic, .note span .ic { width: 18px; height: 18px; margin: 0; vertical-align: -3px; }
+.steps li.pic { align-items: flex-start; }
+.steps li.pic > span { flex: 1; padding-top: 3px; }
+/* a small drawing of Safari's address bar, with the button to tap in yellow */
+.sbar { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px; border-radius: 18px; background: var(--paper); color: var(--muted); }
+.sbar i { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; }
+.sbar > i, .sbar .addr { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+.sbar .addr { flex: 1; display: flex; align-items: center; height: 34px; border-radius: 99px; }
+.sbar .addr b { flex: 1; padding-left: 10px; font: 500 13px var(--text); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sbar .addr .hit + b { padding-left: 4px; }
+.sbar i.hit { background: var(--sun); color: var(--on-sun); box-shadow: none; }
+.sbar .ic { vertical-align: 0; }
 .starters { display: flex; gap: 8px; overflow-x: auto; margin: 0 -18px; padding: 2px 18px; scrollbar-width: none; }
 .starters .chip { font-weight: 600; font-size: 13.5px; }
 .date-in { margin-top: 6px; }

@@ -166,6 +166,22 @@ test('prompts', () => {
   assert.notEqual(promptFor('2027-03-02'), promptFor('2027-03-03'));
 });
 
+test('Home Screen steps start at the button this phone really has', () => {
+  const iphone = rest => `Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ${rest}`;
+  const safari = v => iphone(`Version/${v} Mobile/15E148 Safari/604.1`);
+  const desktop = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Safari/605.1.15';
+  assert.equal(L.shareSpot(safari('27.1'), 390), 'lines');
+  assert.equal(L.shareSpot(safari('28.0'), 390), 'lines'); // newer than we know about: treat it like the latest
+  assert.equal(L.shareSpot(safari('26.5'), 390), 'dots');
+  assert.equal(L.shareSpot(safari('18.6'), 390), 'bar');
+  assert.equal(L.shareSpot(desktop, 820), 'ipad'); // iPads call themselves Macs
+  assert.equal(L.shareSpot(desktop, 390), 'lines'); // so does an iPhone asking for the desktop site
+  for (const rest of ['CriOS/143.0.7499.92 Mobile/15E148 Safari/604.1', 'FxiOS/146.0 Mobile/15E148 Safari/605.1.15',
+    'Version/26.0 EdgiOS/143.0.0.0 Mobile/15E148 Safari/605.1.15', 'Version/26.0 Mobile/15E148 DuckDuckGo/7 Safari/605.1.15', 'Mobile/22H20']) {
+    assert.equal(L.shareSpot(iphone(rest), 390), 'other', rest);
+  }
+});
+
 test('offline list has every file, and they all exist', () => {
   const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');

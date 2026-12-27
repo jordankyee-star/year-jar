@@ -234,11 +234,37 @@ export function openReminders() {
     </div>`);
 }
 
+// Safari keeps moving its Share button, so the steps follow the browser this phone is using.
+function iphoneSteps() {
+  const spot = L.shareSpot(navigator.userAgent, Math.min(screen.width, screen.height));
+  const share = `<b>Share</b> ${icon('share')}`;
+  const btn = (name, hit) => `<i${hit ? ' class="hit"' : ''}>${icon(name)}</i>`;
+  const picture = `<span class="sbar" aria-hidden="true">${btn('left')}<span class="addr">${spot === 'lines' ? btn('lines', true) : ''}<b>${esc(location.hostname)}</b>${btn('refresh')}</span>${spot === 'dots' ? btn('more', true) : btn('copy')}</span>`;
+  const start = {
+    lines: [`Tap the <b>menu button</b> ${icon('lines')} at the left end of the address bar.${picture}`, `Tap ${share}.`],
+    dots: [`Tap the <b>••• button</b> to the right of the address bar.${picture}`, `Tap ${share}.`],
+    bar: [`Tap ${share} at the bottom of the screen.`],
+    ipad: [`Tap ${share} at the top, by the address bar.`],
+    other: [`Tap ${share} in your browser. In Chrome, it's at the right end of the address bar.`],
+  }[spot];
+  const webApp = { lines: 'Make sure <b>Open as Web App</b> is on, then tap', dots: 'Make sure <b>Open as Web App</b> is on, then tap', bar: 'Tap' }[spot] || 'If you see <b>Open as Web App</b>, turn it on. Then tap';
+  const stuck = {
+    bar: "Can't see it? Tap the web address to bring the buttons back.",
+    ipad: `Can't see it? Tap ${icon('lines')} or ••• by the address bar first.`,
+    other: "Can't find it? Open Year Jar in Safari and sign in there with your secret key.",
+  }[spot] || `Can't see that button? Tap the web address to bring it back. If ${share} is already showing, start at step 2.`;
+  const add = `<b>Add to Home Screen</b> ${icon('addhome')}`;
+  const pick = spot === 'bar' ? `Scroll down and tap ${add}.` : `Tap ${add}. Don't see it? Scroll down or tap <b>View More</b>.`;
+  const steps = [...start, pick, `${webApp} <b>Add</b>.`];
+  return `<ol class="steps">${steps.map(s => `<li${s.includes('class="sbar"') ? ' class="pic"' : ''}><span>${s}</span></li>`).join('')}</ol>
+    <p class="note"><span>${stuck}</span></p>
+    <p class="muted small">From then on, open Year Jar from that icon. You'll already be signed in; if it ever asks who you are, use your secret key.</p>`;
+}
+
 export function openInstall({ onClose } = {}) {
   let body;
   if (isIOS()) {
-    body = `<ol class="steps"><li><span>Open this page in <b>Safari</b>.</span></li><li><span>Tap the <b>Share</b> button ${icon('share')}.</span></li><li><span>Scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</span></li></ol>
-      <p class="muted small">Open Year Jar from that icon from then on. You'll already be signed in; if it ever asks who you are, use your secret key.</p>`;
+    body = iphoneSteps();
   } else if (S.installEvent) {
     body = '<p class="muted">Your browser can install Year Jar like an app.</p><button class="btn sun block" data-a="install-go">Install Year Jar</button>';
   } else {
