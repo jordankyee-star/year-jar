@@ -1,6 +1,6 @@
 // Year Jar offline support: fresh files when online, the saved copy when not.
 // Bump CACHE whenever a file changes so installed copies pick it up.
-const CACHE = 'yj-v2';
+const CACHE = 'yj-v3';
 const SHELL = [
   './', './index.html', './css/app.css', './manifest.webmanifest', './vendor/supabase-2.120.0.js',
   './js/app.js', './js/api.js', './js/config.js', './js/demo.js', './js/jar.js', './js/logic.js',
@@ -9,7 +9,8 @@ const SHELL = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  const files = SHELL.map(f => new Request(f, { cache: 'reload' }));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(files)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -17,6 +18,12 @@ self.addEventListener('activate', e => {
     .then(keys => Promise.all(keys.filter(k => k.startsWith('yj-v') && k !== CACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
+
+// GitHub Pages lets browsers reuse a file for 10 minutes without asking. Always ask, so an
+// update reaches every phone the next time it opens, and old and new files never mix.
+const fresh = req => (req.mode === 'navigate'
+  ? fetch(req.url, { cache: 'no-cache', redirect: req.redirect })
+  : fetch(req, { cache: 'no-cache' }));
 
 const keep = (req, res) => {
   if (res && (res.ok || res.type === 'opaque')) {
@@ -32,7 +39,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin === self.location.origin) {
     if (url.pathname.includes('/__photo/')) return;
-    e.respondWith(fetch(req).then(res => keep(req, res))
+    e.respondWith(fresh(req).then(res => keep(req, res))
       .catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html'))));
   } else if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
     e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => keep(req, res))));
